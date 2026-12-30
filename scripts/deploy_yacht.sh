@@ -51,14 +51,14 @@ CA_CERT="$NEBULA_DIR/ca.crt"
 
 if [[ ! -f "$CA_CERT" ]]; then
     echo "Error: Nebula CA certificate not found."
-    echo "Run 'just gen-nebula-ca' first."
+    echo "Generate the Nebula CA first (no just recipe yet: see README.adoc, Justfile Commands)."
     exit 1
 fi
 
 if [[ ! -f "$YACHT_CERT" || ! -f "$YACHT_KEY" ]]; then
     echo "Warning: Yacht-specific certificate not found."
     echo "Expected: $YACHT_CERT"
-    echo "Run: just gen-yacht-cert yacht-$TARGET_IP 192.168.100.X"
+    echo "Generate a Yacht certificate for yacht-$TARGET_IP (no just recipe yet: see README.adoc)."
     echo ""
     echo "Continuing without Nebula certificates..."
 fi
