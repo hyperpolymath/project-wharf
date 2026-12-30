@@ -160,6 +160,8 @@ git clone https://gitlab.com/hyperpolymath/wharf.git
 cd wharf
 
 # Initialize the workspace
+# NOTE: `wharf init` is currently a print-only stub: it prints the
+# next steps and writes no configuration yet.
 just init
 
 # Build everything
@@ -185,8 +187,8 @@ cat > vars/example.json << 'EOF'
 }
 EOF
 
-# Build DNS zone files
-just build-zones
+# Build a DNS zone file from a template and the vars above (needs jq)
+just build-zones templates/standard.tpl vars/example.json dist/example.db
 
 # Audit the generated zone
 just audit-zone dist/example.db example.com
@@ -389,14 +391,20 @@ Configuration is loaded with the following precedence (highest first): CLI args 
 
 [source]
 ----
-just init              # Initialize workspace
+just init              # Initialize workspace (print-only stub, writes nothing yet)
 just build             # Compile everything
 just moor <target>     # Connect to a Yacht
-just audit <target>    # Security audit
-just gen-nebula-ca     # Generate mesh CA
-just gen-yacht-cert    # Generate Yacht certificate
-just gen-email-records # Generate SPF/DKIM/DMARC
-just deploy-yacht      # Deploy agent to server
+just audit             # Dependency audit (cargo audit)
+just build-zones <template> <vars.json> <output>  # Render a DNS zone file (needs jq)
+just audit-zone <zone-file> <domain>              # Audit a generated zone
+just detect-env <domain> <ip>                     # Dedicated vs shared hosting (needs dig)
+just gen-email-records <domain>  # Print SPF/DKIM/DMARC record templates (print-only stub)
+just deploy-yacht <target-ip> [ssh-user]  # Deploy agent to server
+
+# Planned, not yet wired: Nebula CA / Yacht certificate generation.
+# The library code exists (crates/wharf-core/src/nebula.rs, shelling out
+# to nebula-cert) but no CLI command or just recipe exposes it yet, so
+# there are deliberately no gen-nebula-ca / gen-yacht-cert recipes.
 ----
 
 == Deployment
