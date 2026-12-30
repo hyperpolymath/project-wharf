@@ -45,17 +45,17 @@ FAIL_COUNT=0
 # Helper function for check results
 check_pass() {
     echo "[PASS] $1"
-    ((PASS_COUNT++))
+    PASS_COUNT=$((PASS_COUNT + 1))
 }
 
 check_warn() {
     echo "[WARN] $1"
-    ((WARN_COUNT++))
+    WARN_COUNT=$((WARN_COUNT + 1))
 }
 
 check_fail() {
     echo "[FAIL] $1"
-    ((FAIL_COUNT++))
+    FAIL_COUNT=$((FAIL_COUNT + 1))
 }
 
 echo "--- Security Exclusions (OWASP) ---"
