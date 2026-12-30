@@ -100,3 +100,41 @@ seal-images:
 # Run the demo script
 demo:
     bash scripts/demo.sh
+
+# --- Fleet / zone recipes documented in README.adoc ---
+# NOTE: `wharf init`, `wharf gen-keys` and `wharf render-zone` are
+# currently print-only stubs in bin/wharf-cli/src/main.rs: they print
+# what they would do and write nothing. The recipes below wire the
+# documented names to the real commands/scripts that exist; the stub
+# state is named in README.adoc and is not hidden by these recipes.
+
+# Initialize a new fleet configuration (print-only stub, writes nothing yet)
+init *ARGS:
+    cargo run -p wharf-cli -- init {{ARGS}}
+
+# Connect to a Yacht and synchronize state
+moor target *ARGS:
+    cargo run -p wharf-cli -- moor {{target}} {{ARGS}}
+
+# Render a DNS zone file from a template + vars JSON (needs jq)
+build-zones template vars output:
+    @mkdir -p "$(dirname '{{output}}')"
+    bash scripts/render_zone.sh '{{template}}' '{{vars}}' > '{{output}}'
+    @echo "Wrote {{output}}"
+
+# Audit a generated zone file
+audit-zone zone domain:
+    bash scripts/audit_zone.sh '{{zone}}' '{{domain}}'
+
+# Detect dedicated vs shared hosting (needs dig)
+detect-env domain ip:
+    bash scripts/detect_env.sh '{{domain}}' '{{ip}}'
+
+# Print SPF/DKIM/DMARC record templates for a domain (print-only stub)
+gen-email-records domain:
+    cargo run -p wharf-cli -- gen-keys '{{domain}}'
+
+# Deploy the Yacht agent to a server (needs target/release/yacht-agent
+# and Nebula certificates; the script checks and explains if missing)
+deploy-yacht target user="root":
+    bash scripts/deploy_yacht.sh '{{target}}' '{{user}}'

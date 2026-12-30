@@ -55,7 +55,7 @@ while IFS= read -r key; do
 
     # Replace %key% with the value
     content=$(echo "$content" | sed "s/%${key}%/${escaped_value}/g")
-done < <(jq -r 'keys[]' "$VARS_FILE")
+done <<< "$(jq -r 'keys[]' "$VARS_FILE")"
 
 # Check for unreplaced variables (warnings)
 if echo "$content" | grep -qE '%[a-z0-9_]+%'; then
